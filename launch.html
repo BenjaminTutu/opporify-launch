@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Opporify | A World of Opportunities Awaits</title>
+
+    <meta name="description"
+        content="Meet Opporify, Africa's Opportunity Intelligence Platform. Discover scholarships, fellowships, grants, remote jobs and learning opportunities.">
+
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #111827;
+            --muted: #64748b;
+
+            --primary: #10B981;
+            --primary-dark: #059669;
+            --primary-light: #ecfdf5;
+
+            --border: #e5e7eb;
+
+            --max-width: 1100px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(var(--max-width), calc(100% - 40px));
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav {
+            height: 75px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand img {
+            /* width: 50px; */
+            height: 200px;
+            object-fit: contain;
+        }
+
+
+        .brand-name span {
+            color: var(--primary);
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            padding: 12px 22px;
+
+            border-radius: 10px;
+
+            font-size: 0.875rem;
+            font-weight: 700;
+
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: 1px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            color: var(--text);
+            border: 1px solid var(--border);
+            background: white;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary-dark);
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 650px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 90px 0;
+
+            text-align: center;
+
+            background:
+                radial-gradient(ellipse at 50% 0%,
+                    rgba(16, 185, 129, 0.12),
+                    transparent 65%);
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 8px 16px;
+
+            border-radius: 50px;
+
+            background: var(--primary-light);
+            border: 1px solid #a7f3d0;
+
+            color: var(--primary-dark);
+
+            font-size: 0.82rem;
+            font-weight: 700;
+
+            margin-bottom: 28px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: var(--primary);
+
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.13);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.7rem, 7vw, 5rem);
+
+            line-height: 1.08;
+            letter-spacing: -3px;
+
+            font-weight: 800;
+
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero-description {
+            max-width: 670px;
+
+            margin: 0 auto 32px;
+
+            font-size: 1.08rem;
+
+            color: var(--muted);
+        }
+
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .he-image {
+            width: auto;
+            height: 80px;
+            border-radius: 50%;
+            border: #059669 2px solid;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+
+        }
+
+        .launch-note {
+            margin-top: 35px;
+
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .launch-note strong {
+            color: var(--primary-dark);
+        }
+
+        /* WHAT TO EXPECT */
+
+        .preview {
+            padding: 35px 0 75px;
+            text-align: center;
+        }
+
+        .preview-label {
+            color: var(--muted);
+
+            font-size: 0.78rem;
+            font-weight: 700;
+
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+
+            margin-bottom: 22px;
+        }
+
+        .preview-items {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .preview-item {
+            padding: 10px 17px;
+
+            background: var(--primary-light);
+
+            border: 1px solid #d1fae5;
+            border-radius: 50px;
+
+            font-size: 0.87rem;
+            font-weight: 600;
+
+            color: #065f46;
+        }
+
+        /* COMMUNITY */
+
+        .community {
+            padding: 55px 0;
+
+            background: #f8fafc;
+
+            border-top: 1px solid var(--border);
+        }
+
+        .community-content {
+            text-align: center;
+        }
+
+        .community-content h2 {
+            font-size: clamp(1.7rem, 4vw, 2.3rem);
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .community-content p {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 25px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-row p {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .footer-brand {
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .footer-brand span {
+            color: var(--primary);
+        }
+
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            .nav {
+                height: 68px;
+            }
+
+            .brand img {
+                /* width: 50px; */
+                height: 50px;
+            }
+
+            .brand-name {
+                font-size: 1.2rem;
+            }
+
+            .nav .btn {
+                padding: 9px 12px;
+                font-size: 0.75rem;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 90px 0 70px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1.8px;
+            }
+
+            .hero-description {
+                font-size: 0.96rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+            }
+
+            .preview {
+                padding-top: 15px;
+            }
+
+            .preview-items {
+                gap: 8px;
+            }
+
+            .preview-item {
+                font-size: 0.78rem;
+                padding: 8px 12px;
+            }
+
+            .footer-row {
+                flex-direction: column;
+                text-align: center;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="container nav">
+
+            <a href="#" class="brand">
+
+                <div class="hero-logo">
+                    <img src="images/Opporify logo-bgr.png" alt="Opporify logo">
+                </div>
+
+            </a>
+
+            <a href="https://t.me/opporify" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+
+                Join Telegram ->
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="container hero-content">
+
+                <div class="badge">
+
+                    <img class="he-image" src="images/Opporify logo-1.png" alt="">
+
+                    <span class="status-dot"></span>
+
+                    Something Exciting Is Coming
+
+                </div>
+
+
+                <h1>
+
+                    Your Potential Deserves
+                    <span>A World of Opportunities.</span>
+
+                </h1>
+
+
+                <p class="hero-description">
+
+                    Meet Opporify — Africa's Opportunity Intelligence
+                    Platform.
+
+                    Discover scholarships, fellowships, grants, remote
+                    jobs, and world-class courses, all in one place.
+
+                    With AI-powered opportunity matching and intelligent
+                    assistance, we're making it easier to find,
+                    prepare for, and pursue opportunities that matter.
+
+                </p>
+
+
+                <div class="hero-actions">
+
+                    <a href="https://t.me/opporify" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+
+                        Join Our Telegram Channel →
+
+                    </a>
+
+
+                    <a href="https://t.me/opporify_community" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-outline">
+
+                        Join Our Community
+
+                    </a>
+
+                </div>
+
+
+                <p class="launch-note">
+
+                    🚀 <strong>Opporify is coming!</strong>
+                    Join our community and be part of the journey.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- OPPORTUNITY PREVIEW -->
+
+        <section class="preview">
+
+            <div class="container">
+
+                <p class="preview-label">
+
+                    A world of opportunities, all in one place
+
+                </p>
+
+
+                <div class="preview-items">
+
+                    <span class="preview-item">🎓 Scholarships</span>
+
+                    <span class="preview-item">🏆 Fellowships</span>
+
+                    <span class="preview-item">💰 Grants</span>
+
+                    <span class="preview-item">💻 Remote Jobs</span>
+
+                    <span class="preview-item">📚 Free Courses</span>
+
+                    <span class="preview-item">🤖 AI Assistance</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMMUNITY -->
+
+        <section class="community">
+
+            <div class="container community-content">
+
+                <h2>
+
+                    Don't Miss Out on Your Next Opportunity.
+
+                </h2>
+
+
+                <p>
+
+                    Be part of a growing community of ambitious
+                    students, graduates, and professionals.
+
+                </p>
+
+
+                <a href="https://t.me/opporify" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+
+                    Stay Connected With Opporify →
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container footer-row">
+
+            <p>
+
+                © <span id="year"></span>
+
+                <span class="footer-brand">
+                    Opporify<span>.</span>
+                </span>
+
+                All rights reserved.
+
+            </p>
+
+
+            <p>
+
+                Empowering talent. Connecting opportunities. 🌍
+
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script>
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+
+</html>
